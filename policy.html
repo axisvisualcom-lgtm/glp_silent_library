@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Header placeholder -->
+  <div id="header-placeholder"></div>
+
+  <!-- Page content -->
+<section class="py-5 bg-light">
+  <div class="container">
+    
+    <!-- Contact Title -->
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">Privacy Statement</h2>
+      <p class="text-muted">This Silent Library privacy statement applies whenever you have any interactions or transactions with us in relation to our functions or services.</p>
+    </div>
+
+<div class="accordion" id="accordionPanelsStayOpenExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseOne" aria-expanded="true" aria-controls="panelsStayOpen-collapseOne">
+       1. Cookies
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseOne" class="accordion-collapse collapse show">
+      <div class="accordion-body">
+      We may use cookies, which are small files sent to your browser to help us track and understand how people use our digital services. Cookies let us see things like how many users visit, which pages they look at, and their preferred services. Cookies cannot access any personal files on your device.
+You can choose to accept or decline cookies. Most browsers accept them automatically, but you can change your settings to block cookies if you like. Keep in mind that declining cookies may limit some features of our digital services.
+      </div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseTwo" aria-expanded="false" aria-controls="panelsStayOpen-collapseTwo">
+       2. Protection of Data
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseTwo" class="accordion-collapse collapse">
+      <div class="accordion-body">
+        We protect your personal data by using appropriate security technologies for all electronic storage and transmission.
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapseThree" aria-expanded="false" aria-controls="panelsStayOpen-collapseThree">
+        Contact Information
+      </button>
+    </h2>
+    <div id="panelsStayOpen-collapseThree" class="accordion-collapse collapse">
+      <div class="accordion-body">
+        Please contact policy@silentlibrary.com if you have any enquiries or feedback on our data protection, policies and procedures.
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Bootstrap JS (required for dropdowns) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Load header and mark active -->
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header-placeholder').innerHTML = data;
+
+        // Active link script after header is inserted
+        const currentPage = location.pathname.split("/").pop(); // e.g., "about.html"
+        
+        // Regular nav-links
+        document.querySelectorAll('.nav-link').forEach(link => {
+          if (link.getAttribute('href') === currentPage) {
+            link.classList.add('active');
+          }
+        });
+
+        // Dropdown items
+        document.querySelectorAll('.dropdown-item').forEach(item => {
+          if (item.getAttribute('href') === currentPage) {
+            item.classList.add('active');
+
+            // Also mark parent dropdown as active
+            const parentLink = item.closest('.dropdown').querySelector('.nav-link');
+            if (parentLink) parentLink.classList.add('active');
+          }
+        });
+      });
+  </script>
+
+</body>
+</html>

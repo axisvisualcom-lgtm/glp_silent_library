@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+    
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+ <!-- Header placeholder -->
+  <div id="header-placeholder"></div>
+    <!-- Slide Banners-->   
+         <div id="carouselExample" class="carousel slide">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="images/banner2.jpg" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="images/banner.jpg" class="d-block w-100" alt="...">
+    </div>
+
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+<div class="container-fluid mt-4">
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <div class="col-md-3 col-lg-2 mb-4">
+      <div class="list-group">
+        <h5 class="mb-3">Themes</h5>
+
+        <a href="#" class="list-group-item list-group-item-action active">
+          All Ages
+        </a>
+        <a href="#" class="list-group-item list-group-item-action">
+          Children
+        </a>
+        <a href="#" class="list-group-item list-group-item-action">
+          Student
+        </a>
+        <a href="#" class="list-group-item list-group-item-action">
+          Parenthood
+        </a>
+        <a href="#" class="list-group-item list-group-item-action">
+          Couple
+        </a>
+        <a href="#" class="list-group-item list-group-item-action">
+          Elderly
+  
+        </a>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="col-md-9 col-lg-10">
+      <div class="row g-4">
+
+      <!-- CARD 1 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="images/children day.jpg" class="card-img-top" alt="Book">
+            <div class="card-body">
+              <h5 class="card-title">Children Day</h5>
+              <p class="card-text">Children</p>
+              <a href="eventdetails.html" class="btn btn-success">RSVP</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="images/healthcare.jpg" class="card-img-top" alt="Book">
+            <div class="card-body">
+              <h5 class="card-title">Healthcare</h5>
+              <p class="card-text">Elderly</p>
+              <a href="#" class="btn btn-success">RSVP</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="images/relationship.jpg" class="card-img-top" alt="Book">
+            <div class="card-body">
+              <h5 class="card-title">Relationship</h5>
+              <p class="card-text">Couple</p>
+              <a href="#" class="btn btn-success">RSVP</a>
+            </div>
+          </div>
+        </div>
+
+            <!-- CARD 4 -->
+        <!-- <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="images/REYES (4).png" class="card-img-top" alt="Book">
+            <div class="card-body">
+              <h5 class="card-title">NOCHE DE REYES Vol.3</h5>
+              <p class="card-text">Available</p>
+              <a href="#" class="btn btn-success">Borrow</a>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- CARD 5 -->
+        <!-- <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="images/REYES (5).png" class="card-img-top" alt="Book">
+            <div class="card-body">
+              <h5 class="card-title">NOCHE DE REYES Vol.5</h5>
+              <p class="card-text">Availble</p>
+              <a href="#" class="btn btn-success">Borrow</a>
+            </div>
+          </div>
+        </div> -->
+
+        <!-- CARD 6 -->
+        <!-- <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <img src="images/REYES (6).png" class="card-img-top" alt="Book">
+            <div class="card-body">
+              <h5 class="card-title">NOCHE DE REYES Vol.6</h5>
+              <p class="card-text">Not Available</p>
+              <a href="#" class="btn btn-warning">Borrow</a>
+            </div>
+          </div>
+        </div> -->
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header-placeholder').innerHTML = data;
+
+        // Active link script after header is inserted
+        const currentPage = location.pathname.split("/").pop(); // e.g., "about.html"
+        
+        // Regular nav-links
+        document.querySelectorAll('.nav-link').forEach(link => {
+          if (link.getAttribute('href') === currentPage) {
+            link.classList.add('active');
+          }
+        });
+
+        // Dropdown items
+        document.querySelectorAll('.dropdown-item').forEach(item => {
+          if (item.getAttribute('href') === currentPage) {
+            item.classList.add('active');
+
+            // Also mark parent dropdown as active
+            const parentLink = item.closest('.dropdown').querySelector('.nav-link');
+            if (parentLink) parentLink.classList.add('active');
+          }
+        });
+      });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+  
+ 
+
+  <body>
+      <div id="header-placeholder"></div>
+    <div class="container my-5">
+  <h2 class="mb-4">Sitemap</h2>
+  <div id="sitemap-container"></div>
+</div>
+   
+         
+         <script>
+  fetch('header.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-placeholder').innerHTML = data;
+
+    // <--Sitemap AFTER header loads-->
+      generateSitemap();
+    });
+
+  function generateSitemap() {
+
+    const sitemapContainer = document.getElementById("sitemap-container");
+    const nav = document.querySelector(".navbar-nav");
+
+    if (!nav || !sitemapContainer) return;
+
+    let sitemapHTML = '<div class="row">';
+
+    nav.querySelectorAll(':scope > .nav-item').forEach(item => {
+
+      const mainLink = item.querySelector('.nav-link');
+      const dropdownItems = item.querySelectorAll('.dropdown-item');
+
+      if (!mainLink) return;
+
+      const title = mainLink.textContent.trim() || 'Home';
+
+      sitemapHTML += `
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold">${title}</h5>
+          <ul class="list-unstyled">
+      `;
+
+      if (dropdownItems.length > 0) {
+        dropdownItems.forEach(sub => {
+          sitemapHTML += `
+            <li>
+              <a href="${sub.getAttribute('href')}" class="text-decoration-none">
+                ${sub.textContent}
+              </a>
+            </li>
+          `;
+        });
+      } else {
+        sitemapHTML += `
+          <li>
+            <a href="${mainLink.getAttribute('href')}" class="text-decoration-none">
+              ${title}
+            </a>
+          </li>
+        `;
+      }
+
+      sitemapHTML += `
+          </ul>
+        </div>
+      `;
+    });
+
+    sitemapHTML += '</div>';
+    sitemapContainer.innerHTML = sitemapHTML;
+  }
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header-placeholder').innerHTML = data;
+
+        // Active link script after header is inserted
+        const currentPage = location.pathname.split("/").pop(); // e.g., "about.html"
+        
+        // Regular nav-links
+        document.querySelectorAll('.nav-link').forEach(link => {
+          if (link.getAttribute('href') === currentPage) {
+            link.classList.add('active');
+          }
+        });
+
+        // Dropdown items
+        document.querySelectorAll('.dropdown-item').forEach(item => {
+          if (item.getAttribute('href') === currentPage) {
+            item.classList.add('active');
+
+            // Also mark parent dropdown as active
+            const parentLink = item.closest('.dropdown').querySelector('.nav-link');
+            if (parentLink) parentLink.classList.add('active');
+          }
+        });
+      });
+  </script>
+
+</body>
+</html>

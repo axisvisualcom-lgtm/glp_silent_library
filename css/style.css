@@ -1,0 +1,68 @@
+
+/* <--style--> */
+
+body {
+    background-color: c4e6ff;
+    font-family: Arial, sans-serif;
+}
+
+h2 {
+    color: #2c3e50;
+}
+/* <--NAvbar--> */
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.nav-link.active {
+    font-weight: bold;
+    color: #4a90e2 !important;
+}
+
+/* <--card--> */
+
+.card {
+    border-radius: 10px;
+}
+
+/* <--form--> */
+
+form {
+    max-width: 600px;
+    margin: auto;
+}
+
+.btn-primary {
+    background-color: #4a90e2;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #357abd;
+}
+/* Apply Poppins to whole website */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Style for h5 */
+h5 {
+    background-color: #344c61;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Paragraph style */
+p {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+}
+.section-title {
+    background-color: #344c61;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+}

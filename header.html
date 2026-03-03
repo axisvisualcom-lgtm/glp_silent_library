@@ -1,0 +1,193 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
+    <div class="container-fluid">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="index.html">
+            <img src="images/Silent Library Logo.png" alt="Silent Library Logo" height="50">
+        </a>
+
+        <!-- Toggler -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar links -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <!-- Home (optional, first or last as you prefer) -->
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html"></a>
+                </li>
+
+                <!-- Catalogue dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Catalogue
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="genre.html">Genre</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Age Group</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Publisher</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Author</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Language</a></li>
+                    </ul>
+                </li>
+
+                <!-- Event dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Event
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="allages.html">All Ages</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Children</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Student</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Couple</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Parenthood</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Elderly</a></li>
+                    </ul>
+                </li>
+
+                <!-- About dropdown -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        About
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="about.html">Vision & Mission</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="policy.html">Privacy Policy</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="sitemap.html">Sitemap</a></li>
+                    </ul>
+                </li>
+
+                <!-- Contact -->
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+
+            </ul>
+
+            <!-- Search -->
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- Active link script (unchanged) -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const currentPage = location.pathname.split("/").pop();
+
+        // Regular nav-links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+
+        // Dropdown items
+        document.querySelectorAll('.dropdown-item').forEach(item => {
+            if (item.getAttribute('href') === currentPage) {
+                item.classList.add('active');
+
+                // Parent dropdown active
+                const parentLink = item.closest('.dropdown').querySelector('.nav-link');
+                if (parentLink) parentLink.classList.add('active');
+            }
+        });
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const sitemapContainer = document.getElementById("sitemap-container");
+        const nav = document.querySelector(".navbar-nav");
+
+        if (!nav) return;
+
+        let sitemapHTML = '<div class="row">';
+
+        nav.querySelectorAll(':scope > .nav-item').forEach(item => {
+
+            const mainLink = item.querySelector('.nav-link');
+            const dropdownItems = item.querySelectorAll('.dropdown-item');
+
+            if (!mainLink) return;
+
+            sitemapHTML += `
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold">${mainLink.textContent.trim() || 'Home'}</h5>
+        <ul class="list-unstyled">
+    `;
+
+            if (dropdownItems.length > 0) {
+                dropdownItems.forEach(sub => {
+                    sitemapHTML += `
+          <li>
+            <a href="${sub.getAttribute('href')}" class="text-decoration-none">
+              ${sub.textContent}
+            </a>
+          </li>
+        `;
+                });
+            } else {
+                sitemapHTML += `
+        <li>
+          <a href="${mainLink.getAttribute('href')}" class="text-decoration-none">
+            ${mainLink.textContent || 'Home'}
+          </a>
+        </li>
+      `;
+            }
+
+            sitemapHTML += `
+        </ul>
+      </div>
+    `;
+        });
+
+        sitemapHTML += '</div>';
+        sitemapContainer.innerHTML = sitemapHTML;
+    });
+</script>

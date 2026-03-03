@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+    
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+ <!-- Header placeholder -->
+  <div id="header-placeholder"></div>
+
+<div class="container my-5">
+  <div class="card shadow-lg p-4">
+    <div class="row">
+
+      <!-- LEFT SIDE -->
+      <div class="col-md-4 text-center">
+        <img src="images/REYES (1).png" 
+             class="img-fluid rounded shadow-sm mb-3" 
+             alt="Book Cover">
+
+        <!-- Book Info -->
+        <div class="text-muted small text-start">
+          <p class="mb-1"><strong>Author:</strong> J. Ryan Stradal</p>
+          <p class="mb-1"><strong>Publisher:</strong> Silent Press</p>
+          <p class="mb-1"><strong>Language:</strong> English</p>
+          <p class="mb-2"><strong>Release Date:</strong> 30 Jan 2024</p>
+        </div>
+
+        <button class="btn btn-success w-100 mt-3">
+          Borrow
+        </button>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="col-md-8">
+        <h4 class="fw-bold mb-3">NOCHE DE REYES Vol.1</h4>
+
+        <!-- Scrollable Summary -->
+        <div class="summary-box p-3 border rounded bg-light mb-4">
+          <p>
+            A charming story about romance, friendship, and a love of books, in which two women-a lonely remote worker and a widowed single mom-and a handsome local bookstore clerk find themselves in an unusual love triangle when an anonymous note left in a book finds the wrong recipient"--Provided by publisher.
+
+          </p>
+          <p>
+            For readers of J. Ryan Stradal and The Music of Bees (with a dash of FX's The Bear) comes a quirky and refreshing 4
+            epistolary novel about a family of culture-shocked Brooklynites transplanted to Goodnight, Kansas and their fight 
+            for their unexpected lifeline: the legendary May Day Diner. Welcome to Goodnight, Kansas. Population: Many Kansans, 
+            three New Yorkers, and one chance to save the place they love most With more wind chimes than residents, 
+            folks don't move to Goodnight when their lives are going well. That's why all eyes are on chef Sid Solvang 
+            and his family from the moment they turn down Emporia Road to the dilapidated Victorian they inherited. 
+            
+
+          </p>
+        </div>
+
+        <!-- Related Books Section -->
+        <h5 class="mb-3">Related Books</h5>
+
+        <div class="row g-3">
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 shadow-sm">
+              <img src="images/REYES (2).png" class="card-img-top" alt="Related Book 1">
+              <div class="card-body p-2">
+             <p class="small mb-0 text-center">
+  NOCHE DE REYES Vol.2 
+  <span class="text-danger">Not Available</span>
+</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 shadow-sm">
+              <img src="images/REYES (3).png" class="card-img-top" alt="Related Book 2">
+              <div class="card-body p-2">
+                <p class="small mb-0 text-center">NOCHE DE REYES Vol.3 Available</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 shadow-sm">
+              <img src="images/REYES (4).png" class="card-img-top" alt="Related Book 3">
+              <div class="card-body p-2">
+                <p class="small mb-0 text-center">NOCHE DE REYES Vol.4 Available</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="card h-100 shadow-sm">
+              <img src="images/REYES (5).png" class="card-img-top" alt="Related Book 4">
+              <div class="card-body p-2">
+                <p class="small mb-0 text-center">NOCHE DE REYES Vol.5 Available</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById('header-placeholder').innerHTML = data;
+
+        // Active link script after header is inserted
+        const currentPage = location.pathname.split("/").pop(); // e.g., "about.html"
+        
+        // Regular nav-links
+        document.querySelectorAll('.nav-link').forEach(link => {
+          if (link.getAttribute('href') === currentPage) {
+            link.classList.add('active');
+          }
+        });
+
+        // Dropdown items
+        document.querySelectorAll('.dropdown-item').forEach(item => {
+          if (item.getAttribute('href') === currentPage) {
+            item.classList.add('active');
+
+            // Also mark parent dropdown as active
+            const parentLink = item.closest('.dropdown').querySelector('.nav-link');
+            if (parentLink) parentLink.classList.add('active');
+          }
+        });
+      });
+  </script>
+
+</body>
+</html>
